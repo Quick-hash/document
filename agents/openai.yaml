@@ -1,3 +1,4 @@
 interface:
-  display_name: "文档交付质检"
+  display_name: "document"
   short_description: "Check document styles, screenshot clarity, and page layout"
+  default_prompt: "$document"

@@ -1,18 +1,19 @@
 ---
-name: document-qa
-description: Check screenshots, document formatting, and page layout before delivering Word, PDF, or PowerPoint files. Use for image clarity, paragraph indentation, heading hierarchy, font consistency, or visual review.
+name: document
+description: Check Word, PDF, and PowerPoint for image clarity, formatting, and page layout. Invoke with /document or $document to review the latest available document in the current chat.
 ---
 
 # 文档交付质检
 
 ## 何时检查
 
-- 用户要求停止质检时，关闭本对话的后续质检并结束本次调用。
-- 用户明确调用本技能时，检查点名的产物。未点名时，检查当前对话最近生成的 Word、PDF 或 PowerPoint 交付文件。同批交付的多个文件都纳入检查，包括其他智能体生成且当前会话可以访问的文件。
-- 显式调用后，把质检作为本对话后续 Word、PDF 和 PowerPoint 交付的步骤，直到用户关闭或限定范围。若对话正在制作文件，在交付前检查最终版本。尚无产物时确认已启用，等有产物时执行。仅请求一次检查时按指定范围执行。
-- 跨轮延续时，在工作摘要里保留启用状态和任何范围限制。按当前会话有权读取的文件或导出物执行。目标不可访问且无法从现有上下文找回时，指出缺少的文件或可用导出物。
+- 收到 `/document` 或 `$document` 就开始质检。调用本身已经说明任务，哪怕用户没有再输入说明。用户要求停止时，关闭本对话的后续质检并结束本次调用。
+- 若用户点名文件，检查点名的文件。单独调用时，优先检查这条消息中附带的 Word、PDF、PowerPoint 文件，再考虑当前对话最近一批已生成或分享且可访问的同类交付文件。找到目标就直接检查。同批多个文件一起检查。用消息、文件引用和制作记录定位目标。
+- 当前没有可访问的文档时，简短告知已启用质检，并在当前对话下一次制作文档时于交付前自动检查。若用户点名的文件不可访问且无法从对话找回，指出需要哪份文件。
+- 调用后，本对话后续的 Word、PDF 和 PowerPoint 交付继续做质检，直到用户关闭或限定范围。仅请求一次时按指定范围执行。跨轮在工作摘要里保留启用状态和范围限制。
 
-需要做格式或整份文档质检时，读 [文档格式检查](references/document-format.md)，核对首行缩进、一级到三级标题、同级字体与逐页版面。用户只要求图片或只要求格式时按指定范围检查。泛指质检或未限定范围时，两项一起做。
+需要做格式或整份文档质检时，读 [文档格式检查](references/document-format.md)，核对首行缩进、一级到三级标题、同级字体与逐页版面。用户只要求图片或只要求格式时按指定范围检查。单独调用或泛指质检时，两项一起做。
+
 
 ## 渲染和检查
 
