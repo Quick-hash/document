@@ -1,0 +1,3 @@
+interface:
+  display_name: "文档交付质检"
+  short_description: "Check document styles, screenshot clarity, and page layout"
