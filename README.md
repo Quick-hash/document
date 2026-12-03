@@ -1,6 +1,6 @@
 # document · 文档交付质检
 
-在 Codex 调用 `/document`，即可检查当前对话中最近一份可访问的 Word、PDF 或 PowerPoint。当前消息附了文档时，优先检查附件。同批交付的文件会一起检查。
+在 Codex 调用 `$document`，即可检查当前对话中最近一份可访问的 Word、PDF 或 PowerPoint。当前消息附了文档时，优先检查附件。同批交付的文件会一起检查。
 
 ## 安装到 Codex
 
@@ -21,8 +21,14 @@ git clone --depth 1 https://github.com/Quick-hash/document.git "$HOME/.agents/sk
 
 ## 直接调用
 
-1. 在 Codex 输入框键入 `/document`，从斜杠菜单选中 `document`，然后发送。也可以单独发送 `$document`。
-2. 技能会自行定位当前对话的文档并开始检查。当前没有可检查的文件时，会在这场对话后续制作文件并交付前执行质检。
+- **用技能补全。** 在 Codex 输入框键入 `$docu`，从技能建议中选中 `document` 并发送。也可以直接发送 `$document`。这一条消息就能开始检查。
+- **用 `/document` 快捷方式。** 如需直接发送 `/document`，可在自己的 `~/.codex/AGENTS.md` 中加上下面的规则。规则在消息发送后生效，技能补全仍从 `$` 入口打开。
+
+  ```md
+  - 用户单独发送 `/document` 时，视为调用 `$document` 技能。先读取 `~/.agents/skills/document/SKILL.md`，然后按默认规则检查当前对话的文档。
+  ```
+
+当前没有可检查的文件时，技能会在这场对话后续制作文件并交付前执行质检。
 
 一次调用就能让质检覆盖当前对话的后续交付。仅想检查一次，可发送 `$document 只检查这一次`。要关闭后续质检，可发送 `$document 停止质检`。
 
